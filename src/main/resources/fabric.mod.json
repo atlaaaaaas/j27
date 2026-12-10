@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "j27",
+  "version": "${version}",
+  "name": "j27",
+  "description": "Speedometer HUD (HerosGotMotion backport) for Minecraft 1.8.9 / Legacy Fabric. Turns the XP bar into a relative horizontal motion indicator.",
+  "authors": [ "j27 (1.8.9 backport)", "HerobaneNair (original HerosGotMotion)" ],
+  "license": "GPL-3.0-or-later",
+  "icon": "assets/j27/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [ "dev.j27.J27Mod" ]
+  },
+  "mixins": [ "j27.mixins.json" ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.8.9"
+  }
+}

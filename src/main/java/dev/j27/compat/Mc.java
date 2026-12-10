@@ -70,15 +70,11 @@ public final class Mc {
     public static double movementScale(PlayerEntity p) {
         EntityAttributeInstance inst = null;
         try {
-            // Legacy/Ornithe mappings use different names for the attribute lookup
-            // method (for example getAttribute / getEntityAttribute). Resolve it
-            // by signature so this compatibility layer compiles across mappings.
             for (java.lang.reflect.Method method : LivingEntity.class.getMethods()) {
                 Class<?>[] params = method.getParameterTypes();
                 if (params.length == 1
                         && params[0].isInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED)
                         && EntityAttributeInstance.class.isAssignableFrom(method.getReturnType())) {
-                    method.setAccessible(true);
                     Object result = method.invoke(p, EntityAttributes.GENERIC_MOVEMENT_SPEED);
                     if (result instanceof EntityAttributeInstance) {
                         inst = (EntityAttributeInstance) result;
@@ -87,7 +83,6 @@ public final class Mc {
                 }
             }
         } catch (Exception ignored) {
-            // Keep the HUD usable if a platform exposes no compatible lookup.
         }
         if (inst == null) return 1.0;
         double base = inst.getBaseValue();

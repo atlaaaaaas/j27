@@ -35,7 +35,7 @@ dependencies {
 
 loom {
     mixin {
-        useLegacyMixinAp = false
+        useLegacyMixinAp = true
         defaultRefmapName = 'j27.refmap.json'
     }
 }

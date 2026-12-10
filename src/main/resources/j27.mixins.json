@@ -1,5 +1,5 @@
 {
-  "required": false,
+  "required": true,
   "package": "dev.j27.mixin",
   "compatibilityLevel": "JAVA_8",
   "refmap": "j27.refmap.json",

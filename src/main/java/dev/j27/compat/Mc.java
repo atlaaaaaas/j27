@@ -68,7 +68,27 @@ public final class Mc {
      * 1.8.9 에서는 달리기 보정이 속성 모디파이어(+30%)라서 상수 1.3 으로 나눠서 제거함.
      */
     public static double movementScale(PlayerEntity p) {
-        EntityAttributeInstance inst = ((LivingEntity) p).getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED);
+        EntityAttributeInstance inst = null;
+        try {
+            // Legacy/Ornithe mappings use different names for the attribute lookup
+            // method (for example getAttribute / getEntityAttribute). Resolve it
+            // by signature so this compatibility layer compiles across mappings.
+            for (java.lang.reflect.Method method : LivingEntity.class.getMethods()) {
+                Class<?>[] params = method.getParameterTypes();
+                if (params.length == 1
+                        && params[0].isInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED)
+                        && EntityAttributeInstance.class.isAssignableFrom(method.getReturnType())) {
+                    method.setAccessible(true);
+                    Object result = method.invoke(p, EntityAttributes.GENERIC_MOVEMENT_SPEED);
+                    if (result instanceof EntityAttributeInstance) {
+                        inst = (EntityAttributeInstance) result;
+                        break;
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+            // Keep the HUD usable if a platform exposes no compatible lookup.
+        }
         if (inst == null) return 1.0;
         double base = inst.getBaseValue();
         if (base <= 0.0) return 1.0;
